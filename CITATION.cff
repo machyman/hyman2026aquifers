@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software or the derived data, please cite the article below."
+title: "Regional attribution and conservation leverage of groundwater depletion in Earth's polar motion: code and derived data"
+abstract: >-
+  Leverage and regional-attribution code, and derived data products (per-aquifer
+  conservation-leverage values, gridded attribution, compiled depletion rates),
+  supporting the article "Which Aquifers Move Earth's Pole: Regional Attribution and
+  Conservation Leverage of Groundwater Depletion."
+type: software
+authors:
+  - family-names: Hyman
+    given-names: James M.
+    affiliation: "Department of Mathematics, Tulane University, New Orleans, LA"
+    email: mhyman@tulane.edu
+    orcid: "https://orcid.org/0000-0001-9183-5686"
+version: "1.0.0"
+date-released: "2026-06-20"
+license: MIT
+repository-code: "https://github.com/machyman/hyman2026aquifers"
+doi: "10.5281/zenodo.XXXXXXX"   # TODO: assigned on Zenodo deposit
+keywords:
+  - polar motion
+  - groundwater depletion
+  - Earth rotation
+  - geodesy
+  - terrestrial water storage
+preferred-citation:
+  type: article
+  title: "Which Aquifers Move Earth's Pole: Regional Attribution and Conservation Leverage of Groundwater Depletion"
+  authors:
+    - family-names: Hyman
+      given-names: James M.
+      affiliation: "Department of Mathematics, Tulane University"
+  journal: "Geophysical Research Letters"
+  year: 2026
+  notes: "Submitted; DOI to be assigned on acceptance."

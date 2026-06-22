@@ -1,0 +1,81 @@
+{
+  "n_systems": 12,
+  "central_case": {
+    "rank_by_polar_motion": [
+      "NW India / Indo-Gangetic",
+      "Tigris-Euphrates / N-C ME",
+      "US High Plains (Ogallala)",
+      "Arabian aquifer system",
+      "North China Plain",
+      "Indus Basin",
+      "California Central Valley",
+      "Caspian / Central Asia",
+      "Nubian / NE Africa",
+      "Central Mexico",
+      "Great Artesian (Australia)",
+      "Guarani (S. America)"
+    ],
+    "rank_by_mass": [
+      "NW India / Indo-Gangetic",
+      "Tigris-Euphrates / N-C ME",
+      "Arabian aquifer system",
+      "US High Plains (Ogallala)",
+      "North China Plain",
+      "Indus Basin",
+      "California Central Valley",
+      "Caspian / Central Asia",
+      "Nubian / NE Africa",
+      "Central Mexico",
+      "Great Artesian (Australia)",
+      "Guarani (S. America)"
+    ],
+    "top_system": "NW India / Indo-Gangetic",
+    "top3_pm_share": 0.5277415411010321,
+    "net_azimuth_E": 59.22094150615328,
+    "vector_coherence": 0.4774399242504971
+  },
+  "vs_placeholder": {
+    "placeholder_top_system": "North China Plain",
+    "placeholder_top3": [
+      "North China Plain",
+      "NW India / Indo-Gangetic",
+      "US High Plains (Ogallala)"
+    ],
+    "realdata_top3": [
+      "NW India / Indo-Gangetic",
+      "Tigris-Euphrates / N-C ME",
+      "US High Plains (Ogallala)"
+    ],
+    "top_system_changed": true
+  },
+  "robustness_published_ranges": {
+    "C1_top3_gt_50pct": 0.84915,
+    "C2_pm_ne_mass": 0.9457,
+    "C3_top_extratropical_N": 0.9998,
+    "C4_cancellation": 1.0,
+    "top3_share_90CI": [
+      0.47879325544191903,
+      0.597821167720517
+    ],
+    "coherence_90CI": [
+      0.3474921859999667,
+      0.5841077219069671
+    ]
+  },
+  "top_system_distribution": {
+    "NW India / Indo-Gangetic": 0.75,
+    "Tigris-Euphrates / N-C ME": 0.164,
+    "Arabian aquifer system": 0.052,
+    "US High Plains (Ogallala)": 0.021,
+    "North China Plain": 0.009,
+    "Caspian / Central Asia": 0.002,
+    "California Central Valley": 0.002,
+    "Nubian / NE Africa": 0.0,
+    "Indus Basin": 0.0,
+    "Great Artesian (Australia)": 0.0
+  },
+  "geography_vs_mass": {
+    "spearman_pm_leverage": 0.46813220217808565,
+    "spearman_pm_mass": 0.9859399412855984
+  }
+}

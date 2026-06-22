@@ -1,0 +1,24 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+=========================================================
+
+The DERIVED DATA PRODUCTS in the data/ directory of this repository -- the
+per-aquifer conservation-leverage values, the gridded attribution table, the
+compiled published depletion rates, and the results summary -- are licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You are free to share and adapt this derived data for any purpose, including
+commercially, provided you give appropriate credit, link to the license, and
+indicate if changes were made.
+
+Attribution:
+  J. M. Hyman (2026), "Which Aquifers Move Earth's Pole: Regional Attribution and
+  Conservation Leverage of Groundwater Depletion" -- derived data products.
+
+Full license text (legal code): https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary:         https://creativecommons.org/licenses/by/4.0/
+
+SCOPE: This CC BY 4.0 license applies ONLY to the derived data products in data/.
+The analysis CODE is licensed separately under the MIT License (see LICENSE). The
+third-party PCR-GLOBWB groundwater depletion field (Wada et al., 2010, 2012) is NOT
+redistributed in this repository and is NOT covered by this license; it remains
+subject to the terms of its original sources.

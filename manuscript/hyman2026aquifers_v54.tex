@@ -1,0 +1,541 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{placeins}
+\usepackage{xr-hyper}
+\usepackage{hyperref}
+\externaldocument[S-]{hyman2026aquifers_v54_SI}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+
+\title{Which Aquifers Move Earth's Pole: Regional Attribution\\
+and Conservation Leverage of Groundwater Depletion}
+\author{James M. Hyman\\
+\small Department of Mathematics, Tulane University, New Orleans, LA 70118\\
+\small \texttt{mhyman@tulane.edu}}
+\date{}
+
+\begin{document}
+\maketitle
+% hyman2026aquifers -- v54 (renamed from hyman2026polar; folds the v53 xr-hyper cross-referencing and the Tier-1 MACR revision; Open Research statement reworded for AGU data-availability compliance, third-party Wada field no longer described as supplied by/available from the authors). History: trial_log.md
+% hyman2026polar -- v51 (paired with SI v51; main text byte-identical to v50; the SI Fig.~S4 caption caveat closes F4 -- per-component error bars judged not meaningful for deterministic model series, systematic uncertainty handled by the existing robustness analysis). History: trial_log.md
+% hyman2026polar -- v44 (Session 8 Option-A high-impact pass: sign-rule compass figure (Fig.3); headline softened to "among the largest"; diagnostic-constraint frame; explicit mass-vs-geometry pivot; table n/a + "near-maximal" polish). Numerics from 1993-2010 field, PROVISIONAL pending Path-C field update. History: trial_log.md
+% hyman2026polar -- v30 (Session 1 of master plan: resolved the 2820-vs-2150 Gt provenance -- Wada 2010 flux method vs Wada 2012 multiplicative correction for non-arid regions, per Y. Wada; closes the mass-discrepancy half of GSR Critical Finding 2). Numerics from 1993-2010 field, PROVISIONAL pending Path-C decision. History: trial_log.md
+% hyman2026polar -- v25 (gridded re-grounding; efficiency-and-damping). Revision history: hyman2026polar_revision_log.md
+% (Remove these version-note lines before submission.)
+
+\vspace{0.5em}
+\noindent\textbf{Key Points:}
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item Over 1993--2010, groundwater depletion was among the largest surface-mass drivers of Earth's polar motion, rivaling the major ice sheets
+\item Equal water losses move the pole unequally; major aquifers lie near the peak-leverage latitude, making depletion near-maximally efficient
+\item A geometric rule sets each aquifer's conservation leverage: curbing South Asian systems would slow the pole's drift, western ones speed it
+\end{itemize}
+\vspace{0.5em}
+
+\begin{abstract}
+Over 1993--2010, groundwater depletion was among the leading
+surface-mass drivers of Earth's polar motion, comparable to the largest individual
+ice sheets. Equal volumes lost at different latitudes move the pole unequally, so
+location sets each system's efficiency and the sign of its leverage, the depleted
+mass its rank. Using the benchmark of
+\citet{seo2023drift} and the leverage sensitivity of \citet{adhikari2016climate},
+we resolve the signal aquifer by aquifer, separating mass from geometry. The Indo-Gangetic plain and Indus basin carry about two-thirds of the signal, the plain alone about half; the major aquifers lie near the peak-leverage latitudes, and opposing longitudes partly cancel. For each system we quantify a \emph{conservation leverage}: whether curbing it would slow or speed the drift, set by a simple geometric rule. Because the first-order rotational geometry and the observed mid-latitude concentration, rather than the uncertain magnitudes, control these conclusions, they hold robustly across published depletion estimates.
+\end{abstract}
+
+\section*{Plain Language Summary}
+Earth's spin axis drifts slowly as water and ice move around the planet, changing
+where the geographic poles sit. Pumping groundwater for irrigation moves enough
+water from underground reservoirs to the ocean to register in this drift. Between
+1993 and 2010, groundwater depletion was among the largest contributors to the
+pole's motion, comparable to the loss from major ice sheets. Where the water is
+pumped matters as much as how much: because of the geometry of Earth's rotation,
+water removed near the mid-latitudes tips the axis most effectively, and the world's
+most heavily pumped aquifers happen to lie near those latitudes. We rank which
+aquifers contribute most and give a simple rule for whether easing pumping in a
+given region would slow or speed the drift. The rotational effect itself is
+minuscule and is not a reason to manage water, whose local importance is far
+greater; but it makes the wandering pole a sensitive record of how people are
+reshaping the global water cycle.
+
+\section{Introduction}
+
+Earth's rotational pole wanders continuously as mass redistributes across the
+planet. It has been monitored since the late nineteenth century, and space-geodetic
+techniques now resolve the pole position at the millimeter level
+\citep{gross2015earth}. Contemporary polar motion superposes
+processes that span an enormous range of timescales, from seasonal atmospheric
+circulation to the slow viscous response of the mantle.
+Glacial isostatic adjustment dominates the secular trend as the mantle rebounds from
+the last deglaciation \citep{caron2018gia, peltier2018comment}.
+Superimposed are the present-day cryospheric and hydrological signals: ice loss
+from Greenland, Antarctica, and mountain glaciers \citep{imbie2020mass, mouginot2019forty, smith2020pervasive, hugonnet2021accelerated}, together with the
+redistribution of water at the land surface \citep{reager2016decade}.
+
+Within this hierarchy, \citet{seo2023drift} showed that groundwater depletion during 1993--2010 generated a measurable polar-motion excitation trend. As we confirm below, its excitation magnitude is comparable to the largest single ice-sheet component (Greenland) and exceeds the Antarctic and glacier contributions over the same period. That a single
+human activity can rival the cryosphere in moving Earth's pole motivates a
+question that detection alone does not answer:
+%
+\begin{quote}
+Which groundwater depletion regions exert the greatest influence on polar motion,
+and how much of that influence is controlled by geography rather than mass?
+\end{quote}
+%
+A gigaton of groundwater removed from one region does not move the pole like a
+gigaton removed elsewhere, because Earth's rotational geometry couples to the
+surface load through its degree-2, order-1 structure, the lowest-order pattern by
+which redistributed mass can tilt the rotation axis. Our framework makes this geographic weighting explicit through a per-unit-mass leverage index, the standard degree-2/order-1 excitation kernel expressed per unit mass, attributes the groundwater-driven signal to individual aquifer systems, and separates each
+region's contribution into a mass channel and a geometry channel. Where
+\citet{seo2023drift} noted qualitatively that midlatitude loss is more effective and
+that conservation could alter the drift, we make both quantitative: we rank the
+aquifer systems by contribution and derive each system's conservation leverage, with
+a geometric criterion that predicts whether curbing a system slows or speeds the
+pole's drift. We test the conclusions against the depletion-magnitude uncertainty and an
+observation-assimilated field; the framework is detailed in Materials and Methods,
+the leverage kernel and benchmark in the Supporting Information.
+
+Groundwater sits within a broader set of polar-motion drivers, and the approach
+here applies in principle to any surface load: glacial isostatic adjustment governs
+the secular drift \citep{caron2018gia, seo2021secular}, while core, atmospheric, and
+oceanic processes contribute at other timescales
+\citep{kianishahvandi2024contributions, gross2003atmospheric}.
+
+The contemporary surface-mass, or barystatic, contributions are the relevant set
+here: ice loss from the polar ice sheets and mountain glaciers, changes in
+terrestrial water storage, and the redistribution of groundwater
+\citep{wada2010global, wada2012past, jasechko2024rapid}. Their relative importance
+has shifted in recent decades; since about 2000 the drift direction has rotated
+eastward, read as a fingerprint of this shifting balance
+\citep{adhikari2016climate, adhikari2018what}.
+
+Recent work has placed barystatic forcing within whole-Earth budgets and climate
+projections \citep{kianishahvandi2024contributions, yu2026revisiting, kianishahvandi2025climate}
+and linked an abrupt decline in terrestrial water storage to sea-level rise and the
+pole shift \citep{seo2025abrupt}. The leverage sensitivity central to this
+attribution was established by \citet{adhikari2016climate}, who showed that polar
+motion's sensitivity to a surface load peaks near $\pm45^\circ$ latitude,
+partitioned the climate-driven signal into regional cryospheric and
+terrestrial-water components, and observed that contributions from different
+longitudes can reinforce or cancel in the net drift. The present work develops this degree-2/order-1 sensitivity for groundwater, resolving the contribution that \citet{adhikari2016climate} subsumed in a single lumped terrestrial-water term to individual aquifer systems. Beyond the aggregate detection of \citet{seo2023drift} and the latitude sensitivity of \citet{adhikari2016climate}, the per-system view yields a result invisible in the aggregate: the aquifers split by sign, the eastern systems led by South Asia reinforcing the drift while the heavily pumped aquifers of the western United States oppose it, so that easing the former would slow the pole's drift and easing the latter would speed it. That the world's largest groundwater drawdowns pull the pole in opposing directions is not evident from the depletion totals alone; it follows from where the water sits. The geometry behind it is elementary, which is what makes it useful as a diagnostic, a transparent and testable criterion whose outcome, for the real configuration of the world's aquifers, is neither obvious nor uniform.
+
+Continental water's influence on the rotation pole has a longer history in
+hydrological angular momentum, from early demonstrations that terrestrial water
+storage excites polar motion \citep{chao1988global, kuehne1991terrestrial} to
+GRACE-era estimates and regional decompositions of the
+terrestrial-water contribution
+\citep{winska2017hydrological, nastula2019hydrological, sliwinska2019terrestrial},
+mostly at seasonal to interannual periods. The present framework addresses the
+groundwater component, whose secular depletion trend drives the long-term drift.
+
+The broader significance is the recognition of human water management as a
+planetary-scale process: that groundwater extraction can shift Earth's rotation
+axis places water redistribution alongside the geological and climatic drivers of
+planetary change, and makes polar motion a diagnostic for human influence on the
+global water cycle. Resolved aquifer by aquifer, the modeled regional pattern is consistent with the observed eastward drift, a geometric cross-check on continental water-mass change rather than an independent measurement of it, complementing the gravimetric and hydrological-model estimates from which groundwater loss is usually inferred.
+
+\section{Results}
+
+\subsection{Groundwater among the polar-motion drivers}
+
+Our framework reproduces the spatial pattern of the secular polar-motion excitation
+that \citet{seo2023drift} derived from the geodetic record, with a pattern correlation
+above $0.9999$, while the absolute scale is set by a per-component calibration to that record, with the two excitation components requiring scales that differ by about ten percent, rather than predicted from first principles (Supporting Information). The same
+excitation products place groundwater
+directly against the other surface-mass drivers over 1993--2010. Fitting trends to each component of the
+published decomposition (Figure~S4) shows that the groundwater contribution of $4.34\ \mathrm{cm\,yr^{-1}}$ slightly exceeds the Greenland point estimate ($3.86\ \mathrm{cm\,yr^{-1}}$), a roughly twelve-percent margin that lies within the systematic spread of the component estimates, and clearly exceeds the Antarctic ice sheet ($2.37\ \mathrm{cm\,yr^{-1}}$) and mountain glaciers and ice caps ($1.28\ \mathrm{cm\,yr^{-1}}$). It likewise exceeds the remaining land-water and
+cryosphere terms: reservoir impoundment ($1.42\ \mathrm{cm\,yr^{-1}}$), snow and
+permafrost ($0.65\ \mathrm{cm\,yr^{-1}}$), and soil moisture
+($0.38\ \mathrm{cm\,yr^{-1}}$). Among the contemporary surface-mass drivers,
+groundwater depletion is thus among the largest contributors to the polar-motion
+excitation trend over this period, comparable to the largest individual ice-sheet
+contribution, within the uncertainty of the component estimates. The ice sheets contain far more total mass,
+yet contribute less to the trend. Soil moisture illustrates why the trend, not the
+variability, is what matters here. It dominates the hydrological excitation on
+seasonal to interannual timescales \citep{sliwinska2019terrestrial} yet carries
+little secular trend \citep{seo2023drift}. It therefore contributes least of all to
+the long-term drift. The observed excitation exceeds any single
+component, as it must, since the decomposition sums the surface-mass contributions
+and glacial isostatic adjustment; subtracting the surface-mass terms leaves a
+residual near $6.5\ \mathrm{cm\,yr^{-1}}$ toward roughly $284^\circ$E, consistent with
+independent isostatic-adjustment estimates, an internal check on the partition.
+
+This comparison is the quantitative basis for treating groundwater as a
+first-order driver rather than a correction. It also sharpens the motivation for
+regional attribution. A signal of this size, concentrated in a few mid-latitude
+regions, invites the question of which regions carry it. Having established how
+large the groundwater contribution is, the remainder of the paper turns to where
+it comes from.
+
+\subsection{Regional attribution and rotational efficiency}
+
+The depletion magnitudes compiled in this section are published GRACE- or
+model-based estimates for the major aquifer systems. Each carries a primary
+source and a plausible range. They serve as an independent check on the gridded
+attribution and as the input to the robustness analysis, rather than as the
+primary basis of the attribution itself.
+
+We compiled groundwater depletion rates for the major depleting aquifer
+systems from published estimates: the Indo-Gangetic and northwest India system
+\citep{rodell2009satellite} at roughly
+$16\ \mathrm{km^3\,yr^{-1}}$, the Tigris--Euphrates and western Iran region at
+about $13\ \mathrm{km^3\,yr^{-1}}$ \citep{voss2013groundwater}, the United States
+High Plains and California Central Valley
+\citep{scanlon2012groundwater, famiglietti2011satellites}, the North China Plain
+\citep{feng2013evaluation}, the Arabian aquifer system
+\citep{richey2015quantifying}, and several smaller systems. The Indus and
+Indo-Gangetic estimates overlap geographically, so the combined South-Asian share
+reported below is an upper bound. Broad-region assessments that treat these basins
+as a single system report a combined loss near $54\ \mathrm{km^3\,yr^{-1}}$
+\citep{tiwari2009dwindling}. With the gridded field now available, we compute the attribution directly from it, partitioning the depleting cells among the major aquifer systems by nearest centroid within a $600$\,km radius, comparable to the spatial scale of the major basins and tested for stability at $500$ and $800$\,km (Table~S1), and applying the leverage kernel to each; the published rates retained in Table~\ref{tab:inputs} serve as an independent check. Three observations follow.
+
+\begin{table}[t]
+\centering
+\caption{Regional attribution from the gridded PCR-GLOBWB depletion field
+\citep{wada2010global, wada2012past} for 1993--2010, with published depletion rates
+for comparison. Depleting cells are partitioned among aquifer systems by nearest
+centroid (within $600$\,km); the mass is the cumulative depletion over the period,
+$|\chi|$ the polar-motion contribution magnitude, and the leverage the contribution
+per unit mass, which rises toward the $\pm45^\circ$ maximum. Systems are ordered by
+contribution. The dagger marks the Iranian and Persian-plateau system, which earlier
+compilations fold into the broader Middle-Eastern estimate listed for
+Tigris--Euphrates. About a third of the field's depletion is diffuse or lies in
+smaller systems not resolved here; its net contribution to the excitation is the
+$6.2$ mas listed in the final row. Latitudes are representative system centroids.
+Per-unit-mass leverage is computed from unrounded values and may not reproduce the
+rounded mass and $|\chi|$ shown for the smallest systems.}
+\label{tab:inputs}
+\small
+\begin{tabular}{lccccc}
+\hline
+Aquifer system & Mass & $|\chi|$ & Leverage & Lat. & Lit.\ rate \\
+ & (Gt) & (mas) & (mas/kGt) & ($^\circ$) & (km$^3$/yr) \\
+\hline
+NW India / Indo-Gangetic           &  694 & 11.48 & 16.5 &  29 &  16 \\
+Indus Basin                        &  332 &  5.49 & 16.5 &  28 &   5 \\
+California Central Valley          &  183 &  3.49 & 19.1 &  36 &   4 \\
+Iran / Persian plateau             &  161 &  2.99 & 18.6 &  33 & $^{\dagger}$ \\
+Arabian aquifer system             &  159 &  2.56 & 16.1 &  26 &   9 \\
+North China Plain                  &   93 &  1.80 & 19.4 &  38 &   6 \\
+US High Plains (Ogallala)          &   84 &  1.58 & 18.8 &  37 &   8 \\
+Tigris--Euphrates / Mesopotamia    &   66 &  1.28 & 19.2 &  35 &  13 \\
+Central Mexico                     &   53 &  0.73 & 14.0 &  23 &   3 \\
+Caspian / Central Asia             &   18 &  0.36 & 19.6 &  39 &   3 \\
+Great Artesian (Australia)         &    4 &  0.07 & 19.5 & $-34$ & 1.5 \\
+Nubian / NE Africa                 &  0.5 &  0.01 & 16.0 &  24 &   3 \\
+\textit{Unassigned / diffuse}      &  970 & 6.2   & n/a  & n/a & n/a \\
+\hline
+\end{tabular}
+\end{table}
+
+First, the signal is concentrated in a few systems rather than spread evenly. The two South Asian systems, the Indo-Gangetic plain with northwest India and the Indus basin, together account for about two-thirds of the net excitation, and the Indo-Gangetic system alone for about half; roughly a third of the depletion mass is diffuse or lies in smaller systems not resolved here. This unresolved remainder is not negligible: its net excitation is about $6.2$ mas toward $48^\circ$E, roughly a quarter of the full-field net and aligned with it rather than cancelling, so the resolved systems carry about three-quarters of the net magnitude while fixing its direction to within about $5^\circ$. A mapping onto formal aquifer boundaries would reassign part of this remainder to the resolved systems; it would also sharpen the split at the shared Indus--Indo-Gangetic margin, where the nearest-centroid rule is least certain, though the combined South Asian share is insensitive to how that margin is drawn. The published point estimates show the same concentration; across the magnitude uncertainty analysis (Figure~S1) the three largest systems exceed half of the net excitation in 85\% of draws.
+
+Second, and most striking, the major depleting aquifers sit close to where
+rotational leverage is greatest. About $85\%$ of the depleted mass lies within the
+$25$ to $45^\circ$ band that brackets the $\pm45^\circ$ leverage maximum, and the
+mass-weighted leverage is $0.86$ on a scale where unity is the maximum, against
+roughly $0.5$ to $0.6$ for depletion spread evenly over land. Groundwater depletion
+is therefore an unusually efficient driver of polar motion: the same mass moved near
+the equator or the poles would shift the pole far less. Because the leading systems
+share this high leverage, their contribution ranking closely follows their mass
+ranking; across the gridded systems the two orderings are in fact identical
+(Figure~S2), with the leverage per unit mass varying by only about a
+factor of $1.4$ while the depleted masses span more than a factor of ten. Geography
+sets the overall efficiency rather than reshuffling the order. The geometric content
+therefore lies not in the magnitude ranking, which mass dominates, but in the
+rotational efficiency and in the sign of each system's conservation leverage developed
+below. Its one visible
+differential effect is a damping of the lower-latitude systems: the Arabian, central
+Mexican, and Nubian systems near $25^\circ$N contribute roughly a sixth less per unit
+mass than the high-mid-latitude systems near $37$ to $39^\circ$N.
+
+Third, longitudinal geometry causes regional contributions to cancel. Because
+the leverage kernel is vectorial, western-hemisphere depletion in the High Plains
+and Central Valley drives the pole opposite to the Asian and Middle Eastern
+systems, so the vector sum retains a large fraction, though not all, of the summed
+individual magnitudes; in the gridded field this cancellation is more modest than
+the point estimates suggest, because the eastern-hemisphere systems carry most of
+the total. Conservation in one region can therefore reinforce or offset the
+rotational consequences of pumping in another. The net direction, by contrast, is
+robust to the leverage weighting: summing the published point-estimate contributions
+yields a net excitation toward about $59^\circ$E and the gridded field toward
+$64^\circ$E, both in the sector of the observed groundwater
+drift toward $64^\circ$E \citep{seo2023drift}, and removing the latitude weighting
+changes the direction by less than a degree. The agreement in direction therefore checks the
+input geography, while the partial cancellation of the vector magnitude is the
+clearest signature of the geometry channel.
+
+
+\FloatBarrier
+
+\subsection{Conservation leverage}
+
+The attribution invites a further question with a practical edge: if depletion in a
+given aquifer were curbed, how much would the pole drift change? Because the
+excitation is a vector sum, the answer is not simply proportional to a system's
+size. We quantify it with the \emph{conservation leverage} $\Delta_k$ defined in the
+Materials and Methods (Eq.~\eqref{eq:cl}): the change in the net drift magnitude when
+a system's contribution is removed, positive when curbing slows the drift. Its sign
+follows a geometric rule (Eq.~\eqref{eq:clproj}): to first order in the removed
+contribution, curbing a system slows the drift when its excitation lies within
+$90^\circ$ of the net azimuth and speeds it otherwise. The exact finite-removal
+boundary, $\cos(\alpha_k-\alpha_{\mathrm{net}})=|\chi_k|/(2|\chi_{\mathrm{net}}|)$,
+narrows this threshold for the larger systems, to about $77^\circ$ for the
+Indo-Gangetic plain. Apart from the negligible Great Artesian system ($|\chi|=0.07$
+mas), every system clears its own boundary by at least $32^\circ$, so the signs follow
+from position rather than magnitude and are robust both to this correction and to a
+ten-percent shift in the excitation vector.
+On
+the gridded field the net drift is $24.8$ mas toward $64^\circ$E, the accumulated counterpart of the $4.34\ \mathrm{cm\,yr^{-1}}$ groundwater rate of Figure~S4, so the criterion separates the systems by whether they
+drive the pole toward that azimuth.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/sign_compass.pdf}
+\caption{The $90^\circ$ sign criterion for conservation leverage. Each system's
+excitation vector is shown in the $\chi_1$ (toward $0^\circ$E), $\chi_2$ (toward
+$90^\circ$E) plane; arrow length is the contribution magnitude $|\chi|$
+(Table~\ref{tab:inputs}) and azimuth the excitation direction (Table~S1). The net
+drift (black, toward $64^\circ$E) is drawn as a direction reference, not to magnitude
+scale. The line perpendicular to it divides the plane: curbing a system whose
+excitation lies within $90^\circ$ of the net (blue) slows the drift, while curbing one
+beyond $90^\circ$ (red) speeds it; this boundary is the small-contribution limit of the
+exact criterion, which the systems carrying the signal clear by wide margins. The eastern systems reinforce the drift, the
+western systems oppose it. Values from the 1993--2010 field.}
+\label{fig:compass}
+\end{figure}
+
+Two results follow (Figures~\ref{fig:compass} and~\ref{fig:levmap}; per-system magnitudes in Fig.~S3). First, the
+avertable drift is concentrated where the depleted mass lies. Curbing the two South
+Asian systems, the Indo-Gangetic plain with northwest India ($+11.1$ mas) and the
+Indus basin ($+5.5$ mas), would slow the drift most, together about two-thirds of
+the total avertable signal, since these two systems dominate both the net excitation
+and what conservation can avert. Per unit mass curbed, the highest leverage belongs to
+the high-mid-latitude eastern systems, the Caspian, Tigris--Euphrates, and Iranian
+basins ($\approx 18$--$20$ mas per thousand gigatons), which combine strong latitude
+leverage with eastward alignment to the net drift.
+
+Second, and less obvious, curbing the western-hemisphere systems would
+\emph{increase} the net drift rather than reduce it. California's Central Valley
+($-3.5$ mas), the United States High Plains ($-1.6$ mas), and central Mexico
+($-0.7$ mas) drive the pole more than $90^\circ$ from the net azimuth, so by the
+criterion of Eq.~\eqref{eq:clproj} their conservation leverage is necessarily
+negative: removing them lengthens the net vector. The split is therefore not a
+coincidence of this dataset but a consequence of geometry. The criterion is borne
+out by the full calculation: for every system the projection of Eq.~\eqref{eq:clproj}
+agrees in sign with the finite removal of Eq.~\eqref{eq:cl}, so the eastward and
+westward systems separate as the criterion requires, and the two agree
+in magnitude to within a few percent wherever the contribution is not negligible.
+Because the eastern and western aquifers push the pole in nearly opposite
+directions, conservation has no single sign: where depletion is curbed determines
+whether the drift slows or quickens. This pattern follows from the vector geometry
+alone, not water-management stakes. The ranking and
+the signs are stable: every system keeps its sign as the attribution radius varies
+from $500$ to $800$\,km, and the avertable ordering correlates at $0.99$ or above
+with the $600$\,km result (Table~S1).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/levmap.pdf}
+\caption{Groundwater depletion on the rotational-leverage field. The major aquifer
+systems are shown on the latitude leverage field $|\sin 2\phi|$ (green, brightest
+near the $\pm45^\circ$ maxima). Marker area scales with depleted mass; colour gives
+each system's conservation leverage, the effect of curbing its depletion on the net
+pole drift (blue slows the drift, red speeds it). The depleting systems lie in the
+high-leverage mid-latitude band, and the eastern (blue) and western (red) systems
+drive the pole in opposing directions. Coastlines are shown for geographic
+reference. Values from the 1993--2010 field.}
+\label{fig:levmap}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Robustness to depletion-magnitude uncertainty}
+
+The qualitative conclusions survive the uncertainty in the depletion magnitudes.
+Drawing each system's magnitude independently from a lognormal calibrated to its
+published range, holding the first-order leverage geometry fixed, and recomputing
+the full attribution over $20{,}000$ draws (Supporting Information), three
+conclusions hold: the top three systems exceed half the net excitation in $85\%$ of draws,
+the leading contributor is an extratropical Northern-Hemisphere system in every
+draw, and the longitudinal cancellation is present throughout (Fig.~S1). The gridded
+field, used as the primary attribution above, confirms each directly. The robustness
+has a simple origin: the depletion magnitudes span a far wider range than the
+leverage does, so mass differences set the sizes of the contributions while the
+near-uniform geometric amplification raises the overall efficiency without
+reordering the systems.
+
+\FloatBarrier
+
+\subsection{Geometric cross-check with an observation-assimilated field}
+
+A field with entirely different forcing is consistent with the geometry, though not the magnitude, of the attribution. Repeating the analysis on groundwater storage from
+GLDAS-2.2, a reanalysis that assimilates GRACE total-water-storage into the
+Catchment land-surface model \citep{rodell2004global, li2019global, li2020gldas}
+over 2003--2024, a later and only partly overlapping epoch (Supporting Information),
+the sign criterion holds for all twelve
+systems, and the rotational efficiency in the mid-latitude depletion band is $0.86$,
+matching the modeled field. Because each system's sign is set mainly by its longitude, which is fixed by geography and so identical across the two fields, this agreement chiefly confirms that the leverage geometry is stable rather than independently corroborating the depletion magnitudes; the efficiency value likewise partly reflects evaluating the kernel in the band where it is highest. The magnitudes are not comparable, because the Catchment
+model carries no groundwater-withdrawal process and so misses the depletion where
+pumping is heaviest \citep{li2019global}; the net excitation is about a third of the
+modeled rate and the contribution ranking differs. This is a check on the geometry,
+not the scale, which rests on the benchmark reproduction calibrated to the observed
+secular drift.
+
+
+\section{Discussion}
+
+The principal insight is that where groundwater is lost, not how much alone, governs
+its effect on Earth's pole. The world's most heavily exploited aquifers lie at
+mid-latitudes, in northern India, northern China, the Arabian Peninsula, and the
+western United States, placing much of the global depletion near the latitude of
+maximum leverage, which helps explain why the groundwater signal is large enough to
+rival the cryosphere.
+
+Our framework separates geography into two channels: latitude sets the magnitude of
+each region's leverage, and longitude sets whether regional contributions reinforce
+or cancel in the net drift. The eastward direction of the observed signal
+reflects the dominance of eastern-hemisphere depletion, partially offset by
+western-hemisphere pumping; \citet{adhikari2016climate} noted this cancellation for
+the climate-driven signal. The contribution here is to make the two channels
+explicit for groundwater and quantify them for individual aquifer systems. An independent GRACE-assimilated cross-check
+reproduces this geometric structure, both the sign criterion and the mid-latitude
+efficiency, though it tracks total storage change and so does not constrain the
+magnitudes.
+
+The conservation-leverage analysis turns this geometry into a statement about which
+aquifers matter most: because a system's contribution and the effect of curbing it
+both follow the vectorial geometry, the aquifers whose
+conservation would most slow the drift are the large eastern-hemisphere systems, led
+by those of South Asia, whereas curbing the western-hemisphere systems would speed
+it. This ranking of rotational conservation leverage, specific to the per-aquifer
+vector treatment, sharpens an observation \citet{seo2023drift} offered
+qualitatively, that conservation in sensitive regions could alter the drift, into a
+per-system ranking with an explicit sign criterion. It should be read as a physical
+diagnostic of the drift, not as water-management guidance, whose local stakes are far
+larger and unaffected by the rotational side effect.
+
+These results complement recent reconstructions and projections of climate-driven
+polar motion \citep{kianishahvandi2024contributions, kianishahvandi2025climate},
+which treat terrestrial water storage as a single aggregate channel as continental
+drying accelerates \citep{chandanpurkar2025unprecedented}. The present framework
+agrees with these aggregate results at the global scale but resolves the groundwater
+channel into individual aquifer systems, which is what makes the
+conservation-leverage ranking possible.
+
+The regional attribution is computed from the gridded depletion field, with the
+depleting cells assigned to aquifer systems by a nearest-centroid partition rather
+than formal hydrogeological masks. The partition is transparent and reproducible, and the main conclusions, including the latitudes and the ranking, are insensitive to its radius; formal hydrogeological masks would sharpen the per-system shares, particularly at the shared Indus--Indo-Gangetic margin, without changing the leverage structure. The depletion magnitudes carry the model's
+uncertainty: the gridded field and the published rates of Table~\ref{tab:inputs}
+agree on the dominance of the South Asian systems but differ on individual
+magnitudes, and the robustness analysis shows the qualitative conclusions survive
+that spread. The spatial attribution, however, rests on a single depletion field:
+the robustness analysis perturbs the magnitudes but holds the pattern of which
+systems lie where fixed, so it bounds magnitude uncertainty rather than depletion-model structure; a separate bounding test of the documented mass revision (Supporting Information) shows that revision can only concentrate the signal further into the named systems, not reorder them or flip a conservation-leverage sign. The forward step to the excitation is validated at the level of the
+spatial and temporal pattern, though its absolute scale is calibrated to the
+published series and the field's total mass reflects a documented revision of the
+depletion estimate (Supporting Information). We treat the ocean-return correction as
+uniform; the roughly ten-percent difference between the two excitation-component
+scales is consistent with the longitude-dependent return load that a full sea-level
+fingerprint with self-attraction and loading \citep{jeon2018global} would capture,
+which would refine the leading-order structure but, because latitude sets about $98\%$ of the leverage variance and the ocean-return term about $1.6\%$, is unlikely to overturn it. The attribution is computed over the 1993--2010 period
+that defines the \citet{seo2023drift} benchmark; the later-epoch cross-check
+(2003--2024) indicates the same geometry holds as depletion has continued, so the
+conclusions are not specific to that window. Finally, the analysis addresses the secular and
+long-period signal and assumes that standard filtering removes the Chandler-wobble
+and seasonal components \citep{gross2015earth}.
+
+Groundwater depletion ranks among the largest surface-mass drivers of recent
+polar motion, comparable to the largest individual ice component, yet the response is
+set by geometry as much as mass: a few mid-latitude systems carry most of the signal, the Indo-Gangetic plain alone about half, and curbing the South Asian aquifers would slow the pole's drift most while the western-hemisphere systems would speed it. Because these conclusions follow from the first-order degree-2/order-1 geometry rather than the uncertain magnitudes,
+where groundwater is lost, not how much alone, governs how it moves Earth's pole and
+which aquifers' conservation would most change it.
+
+\section{Materials and Methods}
+
+\subsection{Regional attribution framework}
+
+The regional contribution of a depletion field $\Delta M(\mathbf{x})$ to the
+polar-motion excitation is
+%
+\begin{equation}
+\Delta\boldsymbol{\chi}_R = \int_R \Delta M(\mathbf{x})\,
+\mathbf{L}(\mathbf{x})\,dA,
+\label{eq:attribution}
+\end{equation}
+%
+where $\mathbf{L}(\mathbf{x})$ is the vector leverage kernel. Its magnitude follows
+the degree-2/order-1 latitude dependence
+%
+\begin{equation}
+\lVert\mathbf{L}(\mathbf{x})\rVert \propto |\sin\phi\cos\phi| = \tfrac{1}{2}|\sin 2\phi|,
+\label{eq:kernel}
+\end{equation}
+%
+where $\phi$ is geographic latitude: the response vanishes at the equator and the
+poles and peaks near $\pm45^\circ$, so mid-latitude depletion moves the pole most
+efficiently. Equation
+\eqref{eq:attribution} separates the contribution of a region into four
+ingredients: the depletion magnitude, the latitude-controlled leverage of
+Eq.~\eqref{eq:kernel}, the
+longitude that sets the direction of the excitation vector, and the ocean-return
+correction. Aggregating over aquifer systems then ranks regions by their
+contribution to the net signal. Because the kernel is vectorial, regional
+contributions can reinforce or partially cancel depending on their separation in
+longitude.
+
+\subsection{Conservation leverage and the sign criterion}
+
+Because the excitation is a vector sum,
+$\boldsymbol{\chi}_{\mathrm{net}} = \sum_k \boldsymbol{\chi}_k$, the effect of
+curbing one system's depletion is not proportional to its size. We define a system's
+\emph{conservation leverage} as the change in the net drift magnitude that follows
+from removing its contribution,
+%
+\begin{equation}
+\Delta_k = |\boldsymbol{\chi}_{\mathrm{net}}| - |\boldsymbol{\chi}_{\mathrm{net}} - \boldsymbol{\chi}_k|,
+\label{eq:cl}
+\end{equation}
+%
+a positive value meaning that curbing the system would slow the drift. Its sign is
+fixed by geometry. For a system whose contribution is small against the net,
+expanding \eqref{eq:cl} to first order gives
+%
+\begin{equation}
+\Delta_k \approx \boldsymbol{\chi}_k \cdot \hat{\mathbf{n}}
+   = |\boldsymbol{\chi}_k|\,\cos(\alpha_k - \alpha_{\mathrm{net}}),
+\label{eq:clproj}
+\end{equation}
+%
+the projection of the system's excitation onto the net-drift direction
+$\hat{\mathbf{n}} = \boldsymbol{\chi}_{\mathrm{net}}/|\boldsymbol{\chi}_{\mathrm{net}}|$,
+with $\alpha_k$ and $\alpha_{\mathrm{net}}$ the azimuths of the two vectors. Curbing
+a system therefore slows the drift when it pushes the pole within $90^\circ$ of the
+net azimuth and \emph{speeds} it when the separation exceeds $90^\circ$: a system
+driving the pole nearly opposite to the net lengthens it when removed. Because the
+criterion depends only on the azimuthal separation, the sign of a system's
+conservation leverage is set by its position rather than by its depletion magnitude.
+
+\section*{Acknowledgments}
+The author thanks Yoshihide Wada for providing the PCR-GLOBWB groundwater
+depletion field and Ki-Weon Seo for the benchmark study and the associated OSF
+excitation products.
+
+\section*{Open Research}
+The leverage and regional-attribution code, the conservation-leverage calculation,
+and the derived data products supporting the findings (the per-aquifer
+conservation-leverage values, the gridded attribution table, and the compiled
+published depletion rates of Table~\ref{tab:inputs}) are archived at Zenodo
+(\texttt{DOI: 10.5281/zenodo.XXXXXXX}, to be assigned on deposit), with code
+released under the MIT license and data under CC-BY 4.0. The PCR-GLOBWB groundwater depletion field analyzed here is third-party data from \citet{wada2010global} and \citet{wada2012past}; it is not redistributed in this work and is available through those original studies. The benchmark polar-motion excitation products are
+available from the Open Science Framework repository associated with
+\citet{seo2023drift}. The GLDAS-2.2 groundwater storage used in the
+observation-assimilated cross-check is publicly available from the NASA Goddard
+Earth Sciences Data and Information Services Center \citep{li2020gldas}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

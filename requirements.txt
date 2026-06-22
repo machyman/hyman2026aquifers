@@ -1,0 +1,13 @@
+# Python dependencies for the analysis and figure-generation code in code/.
+# (The reproduction tests in tests/ use only the Python standard library.)
+#
+# The versions below are conservative lower bounds compatible with the standard
+# NumPy / SciPy / pandas / matplotlib / xarray APIs used here. For bit-exact
+# reproduction of the published figures and numbers, replace these with the exact
+# versions from the environment used to produce them (e.g. the output of `pip freeze`).
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+xarray>=2023.1
+global-land-mask>=1.0.0
